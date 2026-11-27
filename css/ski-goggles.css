@@ -1,0 +1,1100 @@
+/* ski-goggles.css – la pagina "Ski Goggles": stile underground / snowboard, tutto su nero */
+
+:root {
+    --nero: #050505;
+    --carbone: #0e0e0e;
+    --grigio: #171717;
+    --grigio-2: #222222;
+    --linea: rgba(255, 255, 255, 0.14);
+    --bianco: #f2f2ee;
+    --tenue: rgba(242, 242, 238, 0.6);
+    --lime: #d4ff3a;
+    --rosa: #ff3d8b;
+    --raggio: 28px;
+    --testata: 72px;
+    --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    --testo: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'Space Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    background: var(--nero);
+}
+
+body {
+    margin: 0;
+    background: var(--nero);
+    color: var(--bianco);
+    font-family: var(--testo);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* la grana "fotocopia" sopra tutta la pagina */
+body::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    animation: grana 0.9s steps(4) infinite;
+}
+
+@keyframes grana {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(-3%, 2%); }
+    50%  { transform: translate(2%, -3%); }
+    75%  { transform: translate(-2%, -1%); }
+    100% { transform: translate(0, 0); }
+}
+
+canvas { display: block; width: 100%; height: 100%; }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+
+/* ===================================================================
+   testata
+   =================================================================== */
+.testata {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: var(--testata);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 clamp(16px, 3vw, 40px);
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0));
+    transition: background 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+}
+
+.testata.scorsa {
+    background: rgba(5, 5, 5, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--linea);
+}
+
+.marchio {
+    font-family: var(--display);
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--bianco);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.marchio span {
+    color: var(--lime);
+    margin-left: 0.18em;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-voce {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--bianco);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.menu-voce:hover {
+    border-color: var(--bianco);
+}
+
+/* "Prova" è il bottone in evidenza */
+.menu-prova {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--nero);
+    font-weight: 700;
+    box-shadow: 0 0 0 0 rgba(212, 255, 58, 0.55);
+    animation: pulsa 2.4s ease-out infinite;
+}
+
+.menu-prova:hover {
+    background: var(--bianco);
+    border-color: var(--bianco);
+    transform: rotate(-3deg);
+}
+
+.menu-prova::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--rosa);
+}
+
+@keyframes pulsa {
+    0%   { box-shadow: 0 0 0 0 rgba(212, 255, 58, 0.5); }
+    70%  { box-shadow: 0 0 0 12px rgba(212, 255, 58, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 255, 58, 0); }
+}
+
+@media (max-width: 640px) {
+    :root { --testata: 60px; }
+    .marchio { font-size: 20px; }
+    .menu { gap: 4px; }
+    .menu-voce { height: 32px; padding: 0 9px; font-size: 10px; letter-spacing: 0.04em; }
+    .menu-prova::before { display: none; }
+}
+
+@media (max-width: 400px) {
+    .marchio span { display: none; }
+}
+
+
+/* ===================================================================
+   sezioni: titoli comuni
+   =================================================================== */
+.sezione {
+    position: relative;
+    padding: clamp(80px, 12vw, 140px) clamp(16px, 4vw, 56px);
+    scroll-margin-top: 0;
+}
+
+.sezione-testa {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 8px 24px;
+    max-width: 1400px;
+    margin: 0 auto clamp(32px, 5vw, 56px);
+}
+
+.sezione-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--lime);
+    letter-spacing: 0.1em;
+}
+
+.sezione-num::before { content: '/'; margin-right: 6px; color: var(--tenue); }
+
+.sezione-titolo {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(56px, 10vw, 150px);
+    line-height: 0.88;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+}
+
+.sezione-testa .sezione-num { grid-column: 1 / -1; }
+
+.sezione-testa p {
+    margin: 0;
+    max-width: 380px;
+    justify-self: end;
+    color: var(--tenue);
+}
+
+@media (max-width: 760px) {
+    .sezione-testa { grid-template-columns: 1fr; }
+    .sezione-testa p { justify-self: start; }
+}
+
+/* striscia che scorre tra una sezione e l'altra */
+.nastro {
+    overflow: hidden;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    background: var(--lime);
+    color: var(--nero);
+    transform: rotate(-1.5deg);
+    margin: 0 -20px;
+    position: relative;
+    z-index: 2;
+}
+
+.nastro-dentro {
+    display: flex;
+    width: max-content;
+    animation: nastro 26s linear infinite;
+}
+
+.nastro span {
+    padding: 12px 0;
+    font-family: var(--display);
+    font-size: clamp(20px, 2.6vw, 32px);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.nastro span::after { content: '✺'; margin: 0 28px; }
+
+@keyframes nastro {
+    to { transform: translateX(-50%); }
+}
+
+
+/* ===================================================================
+   1. apertura: la camera gira attorno agli occhiali
+   =================================================================== */
+.eroe {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--nero);
+    overflow: hidden;
+}
+
+.eroe-visore {
+    position: relative;
+    min-height: 0;
+    margin-top: var(--testata);
+}
+
+.eroe-carica {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color: var(--lime);
+}
+
+.eroe-carica[hidden] { display: none; }
+
+.eroe-testi {
+    padding: 0 clamp(16px, 3vw, 40px) clamp(20px, 4vh, 44px);
+    text-align: center;
+}
+
+.eroe-firma {
+    margin: 0 0 6px;
+    color: var(--tenue);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.eroe-titolo {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(64px, 16.5vw, 270px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(40px) scale(0.96);
+    transition: opacity 1s 0.25s, filter 1s 0.25s, letter-spacing 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+}
+
+.eroe-titolo .vuoto {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--bianco);
+}
+
+.eroe.svelato .eroe-firma { opacity: 1; transform: none; }
+.eroe.svelato .eroe-titolo { opacity: 1; filter: none; letter-spacing: -0.01em; transform: none; }
+
+/* scritte piccole agli angoli, tipo mirino della telecamera */
+.eroe-hud {
+    position: absolute;
+    top: calc(var(--testata) + 12px);
+    left: clamp(16px, 3vw, 40px);
+    right: clamp(16px, 3vw, 40px);
+    display: flex;
+    justify-content: space-between;
+    color: var(--tenue);
+    pointer-events: none;
+}
+
+.eroe-hud .rec::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--rosa);
+    animation: lampeggia 1s steps(2) infinite;
+}
+
+@keyframes lampeggia { 50% { opacity: 0; } }
+
+.eroe-rivedi {
+    position: absolute;
+    right: clamp(16px, 3vw, 40px);
+    bottom: clamp(20px, 4vh, 44px);
+    padding: 8px 14px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tenue);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s, color 0.2s, border-color 0.2s;
+}
+
+.eroe.svelato .eroe-rivedi { opacity: 1; pointer-events: auto; }
+.eroe-rivedi:hover { color: var(--bianco); border-color: var(--bianco); }
+
+@media (max-width: 760px) {
+    .eroe-rivedi { bottom: auto; top: calc(var(--testata) + 40px); }
+}
+
+
+/* ===================================================================
+   2. galleria
+   =================================================================== */
+.galleria-griglia {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(220px, 24vw, 340px);
+    gap: clamp(10px, 1.4vw, 18px);
+}
+
+.tessera {
+    position: relative;
+    margin: 0;
+    border-radius: var(--raggio);
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 40%, #1d1d1d 0%, #0b0b0b 70%);
+    border: 1px solid var(--linea);
+    isolation: isolate;
+}
+
+.tessera.larga { grid-column: span 2; }
+
+.tessera img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0.7s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tessera.pronta img { opacity: 1; transform: scale(1); }
+.tessera:hover img { transform: scale(1.05); }
+
+/* finché la foto non c'è, una luce passa sul riquadro */
+.tessera::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: luccica 1.4s linear infinite;
+}
+
+.tessera.pronta::before { display: none; }
+
+@keyframes luccica { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+.tessera figcaption {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 1;
+}
+
+.tessera figcaption b {
+    color: var(--lime);
+    font-weight: 400;
+}
+
+.tessera .adesivo {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--rosa);
+    color: var(--nero);
+    font-weight: 700;
+    transform: rotate(6deg);
+    z-index: 1;
+}
+
+@media (max-width: 900px) {
+    .galleria-griglia { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(170px, 42vw, 300px); }
+}
+
+@media (max-width: 520px) {
+    .tessera figcaption { left: 12px; bottom: 10px; }
+    .tessera figcaption .mono, .tessera figcaption { font-size: 10px; }
+}
+
+
+/* ===================================================================
+   sezioni "a scorrimento": la scena resta ferma e l'animazione segue lo scroll
+   =================================================================== */
+.scorrimento {
+    position: relative;
+    height: 320vh;
+    background: var(--nero);
+}
+
+.scorrimento-fisso {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.visore-pieno {
+    position: absolute;
+    inset: 0;
+}
+
+.scorrimento-testi {
+    position: absolute;
+    top: calc(var(--testata) + clamp(12px, 3vh, 32px));
+    left: clamp(16px, 4vw, 56px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.scorrimento-testi .sezione-titolo { font-size: clamp(48px, 8vw, 120px); }
+
+.passi {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.passi li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: rgba(242, 242, 238, 0.35);
+    transition: color 0.3s, transform 0.3s;
+}
+
+.passi li b {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-weight: 400;
+}
+
+.passi li.attivo {
+    color: var(--bianco);
+    transform: translateX(6px);
+}
+
+.passi li.attivo b {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--nero);
+}
+
+.barra-scorrimento {
+    position: absolute;
+    left: clamp(16px, 4vw, 56px);
+    right: clamp(16px, 4vw, 56px);
+    bottom: 28px;
+    height: 2px;
+    background: var(--linea);
+    z-index: 2;
+}
+
+.barra-scorrimento span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--lime);
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+/* l'esploso: le etichette con le barre */
+.esploso-linee {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.esploso-linee path {
+    fill: none;
+    stroke: var(--lime);
+    stroke-width: 1.5;
+}
+
+.esploso-linee circle {
+    fill: var(--nero);
+    stroke: var(--lime);
+    stroke-width: 2;
+}
+
+.etichetta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: max-content;
+    max-width: 240px;
+    padding: 10px 16px 12px;
+    border: 1px solid var(--lime);
+    border-radius: 16px;
+    background: rgba(5, 5, 5, 0.82);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.etichetta strong {
+    display: block;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(20px, 2.2vw, 30px);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.etichetta small {
+    display: block;
+    margin-top: 4px;
+    color: var(--tenue);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.etichetta .lettera {
+    float: left;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 2px 10px 0 0;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--nero);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .etichetta { padding: 7px 10px 8px; border-radius: 12px; max-width: 150px; }
+    .etichetta .lettera { display: none; }
+    .etichetta small { font-size: 9px; }
+}
+
+
+/* ===================================================================
+   5. configuratore colori
+   =================================================================== */
+.colore-griglia {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(300px, 400px) 1fr;
+    gap: clamp(16px, 2.5vw, 32px);
+    align-items: stretch;
+}
+
+.pannello {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: clamp(20px, 2.4vw, 30px);
+    border: 1px solid var(--linea);
+    border-radius: var(--raggio);
+    background: var(--carbone);
+}
+
+.gruppo-colore h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.gruppo-colore h3 .mono { color: var(--lime); font-size: 11px; text-align: right; }
+
+.campioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.campione {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.campione::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.campione.specchio::after {
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85), transparent 35%), var(--c);
+}
+
+.campione:hover { transform: scale(1.1); }
+.campione[aria-checked="true"] { border-color: var(--lime); }
+
+.bottone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border: 1px solid var(--bianco);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--bianco);
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.bottone:hover:not(:disabled) { background: var(--bianco); color: var(--nero); }
+.bottone:disabled { opacity: 0.35; cursor: default; }
+
+.bottone-lime {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--nero);
+}
+
+.bottone-lime:hover:not(:disabled) { background: var(--bianco); border-color: var(--bianco); transform: rotate(-1.5deg); }
+
+.pannello .bottone-prova-grande {
+    width: 100%;
+    min-height: 68px;
+    margin-top: auto;
+    font-size: 16px;
+}
+
+.pannello .nota {
+    margin: -10px 0 0;
+    color: var(--tenue);
+    font-size: 13px;
+    text-align: center;
+}
+
+.visore-colore {
+    position: relative;
+    min-height: 560px;
+    border: 1px solid var(--linea);
+    border-radius: var(--raggio);
+    overflow: hidden;
+    background: radial-gradient(90% 80% at 50% 45%, #1e1e1e 0%, #090909 75%);
+    cursor: grab;
+    touch-action: none;
+}
+
+.visore-colore:active { cursor: grabbing; }
+
+.visore-colore .aiuto {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--tenue);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .colore-griglia { grid-template-columns: 1fr; }
+    .visore-colore { order: -1; min-height: 0; aspect-ratio: 1 / 1; }
+}
+
+
+/* ===================================================================
+   6. acquisto
+   =================================================================== */
+.acquisto {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    border: 1px solid var(--linea);
+    border-radius: var(--raggio);
+    overflow: hidden;
+    background: var(--carbone);
+}
+
+.acquisto-foto {
+    position: relative;
+    min-height: 420px;
+    background: radial-gradient(90% 80% at 50% 50%, #222 0%, #0a0a0a 75%);
+}
+
+.acquisto-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.acquisto-foto .adesivo-prezzo {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: var(--rosa);
+    color: var(--nero);
+    font-family: var(--display);
+    font-size: 34px;
+    line-height: 1;
+    text-align: center;
+    transform: rotate(-12deg);
+}
+
+.acquisto-foto .adesivo-prezzo small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.acquisto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: clamp(24px, 4vw, 52px);
+    border-left: 1px solid var(--linea);
+}
+
+.acquisto-info h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 84px);
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.acquisto-info .firma { margin: -12px 0 0; color: var(--tenue); }
+
+.prezzo {
+    font-family: var(--display);
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1;
+    color: var(--lime);
+}
+
+.riepilogo {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linea);
+}
+
+.riepilogo li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linea);
+}
+
+.riepilogo .scelta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.riepilogo .pallino {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.acquisto-azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.quantita {
+    display: inline-flex;
+    align-items: center;
+    height: 56px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+}
+
+.quantita button {
+    width: 48px;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.quantita button:hover { color: var(--lime); }
+
+.quantita output {
+    min-width: 28px;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.acquisto-azioni .bottone { flex: 1; min-width: 200px; }
+
+.conferma {
+    margin: 0;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(212, 255, 58, 0.1);
+    border: 1px solid var(--lime);
+    color: var(--bianco);
+}
+
+.conferma[hidden] { display: none; }
+
+@media (max-width: 900px) {
+    .acquisto { grid-template-columns: 1fr; }
+    .acquisto-foto { min-height: 0; aspect-ratio: 4 / 3; }
+    .acquisto-info { border-left: 0; border-top: 1px solid var(--linea); }
+    .acquisto-foto .adesivo-prezzo { width: 84px; height: 84px; font-size: 26px; top: 14px; left: 14px; }
+}
+
+.piede {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 28px clamp(16px, 4vw, 56px) 40px;
+    border-top: 1px solid var(--linea);
+    color: var(--tenue);
+}
+
+
+/* ===================================================================
+   la finestra "Prova": fotocamera e occhiali sul volto
+   =================================================================== */
+body.prova-aperta { overflow: hidden; }
+
+.prova {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.prova[hidden] { display: none; }
+
+.prova-finestra {
+    width: 100%;
+    max-width: 980px;
+    max-height: 100%;
+    overflow: auto;
+    padding: 20px;
+    border: 1px solid var(--linea);
+    border-radius: var(--raggio);
+    background: var(--carbone);
+}
+
+.prova-testa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.prova-testa h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.prova-testa h2 span { color: var(--lime); }
+
+.prova-chiudi {
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.prova-chiudi:hover { border-color: var(--bianco); }
+
+.prova-spazio { display: flex; justify-content: center; }
+
+.prova-inquadratura {
+    position: relative;
+    max-width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #111;
+}
+
+.prova-specchio {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(-1);
+}
+
+.prova-specchio video,
+.prova-specchio canvas,
+.prova-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.prova-specchio video { object-fit: cover; }
+.prova-foto[hidden] { display: none; }
+
+.prova-stato {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    font-size: 14px;
+    text-align: center;
+}
+
+.prova-stato[hidden] { display: none; }
+
+.prova-inquadratura::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.prova-inquadratura.flash::after { animation: flash 0.45s ease-out; }
+
+@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
+
+.prova-comandi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.prova-comandi [hidden] { display: none; }
+
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body::after, .nastro-dentro, .menu-prova { animation: none; }
+}

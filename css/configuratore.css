@@ -1,0 +1,447 @@
+/* configuratore.css – la sezione "In mostra" con il visualizzatore 3D
+   (si aggiunge a stile_esercizio4.css senza modificarlo) */
+
+.sezione-configuratore {
+    padding-top: 48px;
+}
+
+/* ===== visore 3D (colonna sinistra) ===== */
+/* PASSO 3: il visore */
+.visore {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    background: #f4f1eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+/* il canvas creato da Three.js riempie il visore (ci servirà dall'es. 2) */
+.visore canvas {
+    display: block;
+    cursor: grab;
+    touch-action: none;   /* su telefono il dito muove il 3D, non la pagina */
+}
+
+.visore canvas:active {
+    cursor: grabbing;
+}
+
+/* PASSO 4: la scritta al centro del visore */
+
+/* l'aiuto in basso: come si ruota e si fa zoom */
+.visore-aiuto {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    margin: 0;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.5);
+    pointer-events: none;   /* non blocca il trascinamento del cubo */
+}
+
+.visore canvas:focus-visible {
+    outline: solid 2px #222222;
+    outline-offset: -2px;
+}
+
+
+/* ===== pannello opzioni (colonna destra) ===== */
+.pannello {
+    padding: 8px 0 32px 0;
+}
+
+.sovratitolo {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.5);
+    margin: 0 0 4px 0;
+}
+
+.descrizione {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.opzione {
+    border-top: solid 1px #e5e0d6;
+    padding: 16px 0;
+}
+
+.opzione-titolo {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.opzione-valore {
+    font-weight: normal;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* PASSO 5: i campioni in fila */
+.campione {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 8px 8px 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* PASSO 6: i campioni diventano cerchi e quello scelto si riconosce */
+.campione {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: solid 2px #ffffff;
+    box-shadow: 0 0 0 1px #e5e0d6;
+    transition: box-shadow 0.2s;
+}
+
+.campione:hover {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.campione.selected {
+    box-shadow: 0 0 0 2px #222222;
+}
+
+
+/* PASSO 7: i bottoni del gruppo Misura (e, con lo stesso stile, quelli del gruppo Forma) */
+.misura,
+.forma,
+.vista,
+.esplosione-bottone {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 8px 8px 0;
+    padding: 10px;
+    background: #ffffff;
+    color: #000000;
+    border: solid 1px #000000;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.misura:hover,
+.forma:hover,
+.vista:hover,
+.esplosione-bottone:hover {
+    background: #f2efe9;
+}
+
+.misura.selected,
+.forma.selected,
+.vista.selected {
+    background: #000000;
+    color: #ffffff;
+}
+
+
+/* ===== esploso: la row con il titolo "Animazione" e il bottone "Esplosione" ===== */
+.esplosione {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: solid 1px #e5e0d6;
+    padding-top: 16px;
+}
+
+.esplosione .opzione-titolo {
+    margin: 0;
+}
+
+.esplosione-bottone {
+    margin: 0;
+    padding: 12px 20px;
+}
+
+/* ===== galleria sotto il visore: le foto del modello da ogni lato ===== */
+/* il contenitore: freccia ‹, la fila di foto, freccia › */
+.galleria-contenitore {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* la fila di foto: ne mostra 3 alla volta e scorre di lato, fermandosi sempre su una foto */
+.galleria {
+    --visibili: 3;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;          /* nasconde la barra di scorrimento (Firefox) */
+    padding: 3px;                   /* spazio per il bordo della foto scelta */
+}
+
+.galleria::-webkit-scrollbar {
+    display: none;                  /* nasconde la barra di scorrimento (Chrome, Safari) */
+}
+
+.galleria .galleria-item {
+    flex: 0 0 calc((100% - (var(--visibili) - 1) * 8px) / var(--visibili));
+    scroll-snap-align: start;
+}
+
+/* le frecce: due bottoni rotondi */
+.galleria-freccia {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 3px 0;
+    background: #ffffff;
+    color: #000000;
+    border: solid 1px #000000;
+    border-radius: 50%;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.galleria-freccia:hover:not(:disabled) {
+    background: #000000;
+    color: #ffffff;
+}
+
+.galleria-freccia:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.galleria-freccia:focus-visible {
+    outline: solid 2px #222222;
+    outline-offset: 3px;
+}
+
+.galleria-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.55);
+    text-align: left;
+    cursor: pointer;
+}
+
+.galleria-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #f4f1eb;      /* lo stesso colore del visore, finché la foto non è pronta */
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #e5e0d6;
+    transition: box-shadow 0.2s;
+}
+
+.galleria-item:hover img {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.galleria-item.selected img {
+    box-shadow: 0 0 0 2px #222222;
+}
+
+.galleria-item.selected {
+    color: #000000;
+}
+
+.galleria-item:focus-visible {
+    outline: solid 2px #222222;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* su telefono: 2 foto alla volta */
+@media (max-width: 575px) {
+    .galleria {
+        --visibili: 2;
+    }
+}
+
+/* ===== finitura: lo slider da opaco a lucido ===== */
+.finitura-slider {
+    --riempimento: 0%;      /* lo aggiorna JavaScript mentre muovi lo slider */
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 4px;
+    margin: 12px 0 8px 0;
+    border-radius: 2px;
+    background: linear-gradient(to right, #000000 var(--riempimento), #e5e0d6 var(--riempimento));
+    cursor: pointer;
+}
+
+/* il pallino da trascinare (Chrome/Safari e Firefox vogliono regole separate) */
+.finitura-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: solid 2px #000000;
+}
+
+.finitura-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: solid 2px #000000;
+}
+
+.finitura-slider:focus-visible {
+    outline: solid 2px #222222;
+    outline-offset: 6px;
+}
+
+.finitura-estremi {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* ===== luce: quattro bottoni rotondi, anche più di uno acceso ===== */
+.luce {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 40px;
+    height: 40px;
+    margin: 0 8px 8px 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #000000;
+    border: solid 1px #000000;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.luce:hover {
+    background: #f2efe9;
+}
+
+.luce.selected {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* ===== nota e bottone ===== */
+.nota {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55);
+    border-top: solid 1px #e5e0d6;
+    padding-top: 16px;
+    margin: 0;
+}
+
+.btn-principale {
+    display: block;
+    width: 100%;
+    background: #e06a35;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 14px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-principale:hover {
+    background: #c4541f;
+}
+
+/* ===== media query del configuratore ===== */
+@media (max-width: 991px) {
+    /* PASSO 8: il visore su tablet e telefono */
+}
+
+
+/* ===== galleria dei rendering ===== */
+.sezione-galleria {
+    padding-top: 48px;
+}
+
+/* ogni riquadro è un link alla pagina degli occhiali */
+.scheda {
+    display: block;
+    margin: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.scheda-visore {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #f4f1eb;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.scheda-visore canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.scheda-stato {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+.scheda-titolo {
+    display: block;
+    margin-top: 12px;
+}
+
+.scheda:hover .scheda-titolo {
+    text-decoration: underline;
+}
+
+.scheda:focus-visible {
+    outline: solid 2px #222222;
+    outline-offset: 4px;
+    border-radius: 8px;
+}

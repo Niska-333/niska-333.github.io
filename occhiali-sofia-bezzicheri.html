@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Occhiali di protezione – Sofia Bezzicheri · Triennale Milano</title>
+  <link rel="stylesheet" href="css/bootstrap-grid.css">
+  <link rel="stylesheet" href="css/stile_esercizio4.css">
+  <link rel="stylesheet" href="css/configuratore.css">
+  <link rel="stylesheet" href="css/dettaglio.css">
+
+    <!-- Three.js da CDN: "three" è la libreria, "three/addons/" sono gli strumenti extra (controlli, loader...) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<!-- data-modello = il file da mostrare (nella cartella models): lo legge js/dettaglio.js -->
+<body data-modello="SofiaBezzicheri.glb">
+  <div class="container-fluid">
+        <div class="row pt-4 pb-5 mb-5 align-items-center">
+            <div class="col-6 col-lg-2">
+              <a href="index.html"><img class="logo" src="img/logo-triennale.svg" alt="Triennale Milano"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container content-wrapper sezione-dettaglio">
+        <a class="torna" href="index.html">← Torna alla galleria</a>
+
+        <div class="row mb-5">
+
+            <!-- a sinistra: il visore 3D e, sotto, la galleria delle viste -->
+            <div class="col-12 col-lg-8 mb-4 mb-lg-0">
+                <div id="visore" class="visore"></div>
+
+                <!-- le foto le crea JavaScript fotografando il modello 3D da ogni lato (data-vista).
+                     Si scorre con le frecce ‹ › oppure con i tasti ← → della tastiera -->
+                <div class="galleria-contenitore" role="region" aria-label="Galleria delle viste: usa le frecce ← → per scorrere">
+                    <button type="button" class="galleria-freccia galleria-freccia-prima" aria-label="Vista precedente">‹</button>
+                    <div class="galleria">
+                        <button type="button" class="galleria-item" data-vista="frontale"><img alt="Occhiali visti di fronte"><span>Frontale</span></button>
+                        <button type="button" class="galleria-item" data-vista="laterale"><img alt="Occhiali visti di lato"><span>Laterale</span></button>
+                        <button type="button" class="galleria-item" data-vista="retro"><img alt="Occhiali visti da dietro"><span>Retro</span></button>
+                        <button type="button" class="galleria-item" data-vista="superiore"><img alt="Occhiali visti dall'alto"><span>Superiore</span></button>
+                        <button type="button" class="galleria-item" data-vista="sottostante"><img alt="Occhiali visti dal basso"><span>Sottostante</span></button>
+                    </div>
+                    <button type="button" class="galleria-freccia galleria-freccia-dopo" aria-label="Vista successiva">›</button>
+                </div>
+            </div>
+
+            <!-- a destra: titolo, descrizione e prova -->
+            <div class="col-12 col-lg-4">
+                <div class="pannello-dettaglio">
+                    <p class="sovratitolo">Progetto di Sofia Bezzicheri</p>
+                    <h1 class="font-3">Occhiali di protezione</h1>
+                    <p class="descrizione">Occhiali pensati per proteggere gli occhi da urti, polvere e riverbero, senza rinunciare al comfort di tutti i giorni. Gira il modello 3D o scegli una delle viste qui sotto; con «Prova modello» puoi indossarli davanti alla fotocamera e scattarti una foto.</p>
+                    <button type="button" id="prova-modello" class="bottone-prova" disabled>Prova modello</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- la finestra della prova: si apre con "Prova modello" -->
+    <div id="prova" class="prova" role="dialog" aria-modal="true" aria-labelledby="prova-titolo" hidden>
+        <div class="prova-finestra">
+            <div class="prova-testa">
+                <h2 id="prova-titolo">Prova modello</h2>
+                <button type="button" class="prova-chiudi">Chiudi</button>
+            </div>
+            <div class="prova-spazio">
+                <div class="prova-inquadratura">
+                    <div class="prova-specchio">
+                        <video playsinline muted></video>
+                        <!-- qui JavaScript aggiunge il canvas con gli occhiali -->
+                    </div>
+                    <img class="prova-foto" alt="La foto scattata con gli occhiali" hidden>
+                    <p class="prova-stato" aria-live="polite"></p>
+                </div>
+            </div>
+            <div class="prova-comandi">
+                <button type="button" id="scatta" class="bottone-prova" disabled>Scatta foto</button>
+                <a id="scarica" class="bottone-secondario" download="occhiali-di-protezione.png" hidden>Scarica foto</a>
+                <button type="button" id="riprova" class="bottone-secondario" hidden>Nuova foto</button>
+            </div>
+        </div>
+    </div>
+
+<script type="module" src="js/dettaglio.js"></script>
+</body>
+</html>

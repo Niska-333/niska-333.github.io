@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ski Goggles</title>
+  <meta name="description" content="Ski Goggles – design di Sofia Bezzicheri e Nobili Eleonora">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/ski-goggles.css">
+
+  <!-- Three.js da CDN: "three" è la libreria, "three/addons/" sono gli strumenti extra (controlli, loader...) -->
+  <script type="importmap">
+      {
+          "imports": {
+              "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+              "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+          }
+      }
+  </script>
+</head>
+<body>
+
+  <!-- ===== testata: a sinistra il nome, a destra i bottoni che portano alle sezioni ===== -->
+  <header class="testata" id="testata">
+    <a class="marchio" href="#inizio">Ski<span>Goggles</span></a>
+    <nav class="menu" aria-label="Sezioni della pagina">
+      <a class="menu-voce" href="#galleria">Galleria</a>
+      <a class="menu-voce" href="#esploso" data-vai-esploso>Esploso</a>
+      <a class="menu-voce" href="#colore">Colore</a>
+      <button type="button" class="menu-voce menu-prova" data-apri-prova>Prova</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. apertura: la telecamera gira attorno agli occhiali ===== -->
+    <section class="eroe" id="inizio" aria-label="Ski Goggles">
+      <div class="eroe-visore" id="visore-eroe"></div>
+      <p class="eroe-carica mono" id="carica" aria-live="polite">Caricamento 0%</p>
+      <div class="eroe-hud mono" aria-hidden="true">
+        <span class="rec">Cam ● orbita 360°</span>
+        <span id="hud-vista">3/4 basso</span>
+      </div>
+      <div class="eroe-testi">
+        <p class="eroe-firma mono">Design di Sofia Bezzicheri e Nobili Eleonora</p>
+        <h1 class="eroe-titolo">Ski <span class="vuoto">Goggles</span></h1>
+      </div>
+      <button type="button" class="eroe-rivedi mono" id="rivedi">↻ Rivedi</button>
+    </section>
+
+    <div class="nastro" aria-hidden="true">
+      <div class="nastro-dentro">
+        <span>Doppia lente</span><span>Scocca gommata</span><span>Elastico</span><span>No fog no fear</span><span>Pow day</span><span>Made to shred</span>
+        <span>Doppia lente</span><span>Scocca gommata</span><span>Elastico</span><span>No fog no fear</span><span>Pow day</span><span>Made to shred</span>
+      </div>
+    </div>
+
+    <!-- ===== 2. galleria: le foto le crea JavaScript fotografando il modello 3D ===== -->
+    <section class="sezione" id="galleria">
+      <div class="sezione-testa">
+        <span class="sezione-num">01</span>
+        <h2 class="sezione-titolo">Galleria</h2>
+        <p>Otto punti di vista sullo stesso oggetto: dalla lente frontale al profilo dell'elastico.</p>
+      </div>
+      <div class="galleria-griglia">
+        <!-- data-vista = azimut, elevazione, zoom (1 = intero) -->
+        <figure class="tessera larga" data-vista="0,4,0.92"><img alt="Occhiali visti di fronte"><figcaption class="mono"><b>01</b> Frontale</figcaption><span class="adesivo mono">New</span></figure>
+        <figure class="tessera" data-vista="38,14,1"><img alt="Occhiali visti di tre quarti"><figcaption class="mono"><b>02</b> Tre quarti</figcaption></figure>
+        <figure class="tessera" data-vista="90,2,1"><img alt="Occhiali visti di lato"><figcaption class="mono"><b>03</b> Laterale</figcaption></figure>
+        <figure class="tessera" data-vista="180,10,1"><img alt="Occhiali visti da dietro"><figcaption class="mono"><b>04</b> Retro</figcaption></figure>
+        <figure class="tessera larga" data-vista="0,82,0.92"><img alt="Occhiali visti dall'alto"><figcaption class="mono"><b>05</b> Dall'alto</figcaption></figure>
+        <figure class="tessera" data-vista="25,-55,1"><img alt="Occhiali visti dal basso"><figcaption class="mono"><b>06</b> Dal basso</figcaption></figure>
+        <figure class="tessera larga" data-vista="24,6,0.5,0.55,0,0.2"><img alt="Dettaglio della lente"><figcaption class="mono"><b>07</b> Dettaglio lente</figcaption></figure>
+        <figure class="tessera larga" data-vista="140,26,0.95"><img alt="Occhiali e elastico visti da dietro, dall'alto"><figcaption class="mono"><b>08</b> Elastico</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== 3. sul casco: si tira l'elastico e gli occhiali si appoggiano al casco ===== -->
+    <section class="scorrimento" id="casco" aria-label="Gli occhiali sul casco">
+      <div class="scorrimento-fisso">
+        <div class="visore-pieno" id="visore-casco"></div>
+        <div class="scorrimento-testi">
+          <span class="sezione-num">02</span>
+          <h2 class="sezione-titolo">Sul casco</h2>
+          <ol class="passi mono">
+            <li><b>1</b> Tira l'elastico</li>
+            <li><b>2</b> Appoggia sul casco</li>
+            <li><b>3</b> Rilascia</li>
+          </ol>
+        </div>
+        <div class="barra-scorrimento"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ===== 4. esploso: i pezzi si separano e compaiono le etichette ===== -->
+    <section class="scorrimento" id="esploso" aria-label="Esploso degli occhiali">
+      <div class="scorrimento-fisso">
+        <div class="visore-pieno" id="visore-esploso"></div>
+        <svg class="esploso-linee" id="esploso-linee" aria-hidden="true"></svg>
+        <div class="etichetta" data-parte="lente"><span class="lettera">A</span><strong>Doppia lente</strong><small>Lente</small></div>
+        <div class="etichetta" data-parte="interno"><span class="lettera">B</span><strong>Spessore lente</strong><small>Interno lente</small></div>
+        <div class="etichetta" data-parte="scocca"><span class="lettera">C</span><strong>Scocca gommata</strong><small>Livello 01</small></div>
+        <div class="etichetta" data-parte="elastico"><span class="lettera">D</span><strong>Elastico</strong><small>Fascia regolabile</small></div>
+        <div class="scorrimento-testi">
+          <span class="sezione-num">03</span>
+          <h2 class="sezione-titolo">Esploso</h2>
+        </div>
+        <div class="barra-scorrimento"><span></span></div>
+      </div>
+    </section>
+
+    <div class="nastro" aria-hidden="true">
+      <div class="nastro-dentro">
+        <span>Scegli i colori</span><span>Gira il modello</span><span>Provali sul tuo volto</span><span>Scatta una foto</span>
+        <span>Scegli i colori</span><span>Gira il modello</span><span>Provali sul tuo volto</span><span>Scatta una foto</span>
+      </div>
+    </div>
+
+    <!-- ===== 5. colore: a sinistra i colori e il bottone Prova, a destra il modello da girare ===== -->
+    <section class="sezione" id="colore">
+      <div class="sezione-testa">
+        <span class="sezione-num">04</span>
+        <h2 class="sezione-titolo">Colore</h2>
+        <p>Scegli il colore di lente, interno lente, scocca ed elastico. Trascina il modello per girarlo.</p>
+      </div>
+      <div class="colore-griglia">
+        <div class="pannello">
+          <div id="gruppi-colore"><!-- i campioni li crea JavaScript --></div>
+          <button type="button" class="bottone bottone-lime bottone-prova-grande" data-apri-prova>● Prova</button>
+          <p class="nota">Apre la fotocamera: indossali e scatta una foto.</p>
+        </div>
+        <div class="visore-colore" id="visore-colore">
+          <p class="aiuto mono">Trascina per girare · rotella per lo zoom</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. acquisto ===== -->
+    <section class="sezione" id="acquista">
+      <div class="sezione-testa">
+        <span class="sezione-num">05</span>
+        <h2 class="sezione-titolo">Acquista</h2>
+        <p>La tua combinazione di colori, pronta per la neve.</p>
+      </div>
+      <div class="acquisto">
+        <div class="acquisto-foto">
+          <img id="foto-acquisto" alt="Gli occhiali con i colori scelti">
+          <span class="adesivo-prezzo">$300<small>Tutto incluso</small></span>
+        </div>
+        <div class="acquisto-info">
+          <h3>Ski Goggles</h3>
+          <p class="firma mono">Design di Sofia Bezzicheri e Nobili Eleonora</p>
+          <div class="prezzo" id="prezzo">$300</div>
+          <ul class="riepilogo mono" id="riepilogo"></ul>
+          <div class="acquisto-azioni">
+            <div class="quantita" role="group" aria-label="Quantità">
+              <button type="button" id="meno" aria-label="Uno in meno">−</button>
+              <output id="quantita" aria-live="polite">1</output>
+              <button type="button" id="piu" aria-label="Uno in più">+</button>
+            </div>
+            <button type="button" class="bottone bottone-lime" id="compra">Acquista · $300</button>
+          </div>
+          <p class="conferma" id="conferma" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede mono">
+    <span>Ski Goggles © 2026</span>
+    <span>Design di Sofia Bezzicheri e Nobili Eleonora</span>
+  </footer>
+
+  <!-- ===== la finestra della prova: si apre con "Prova" ===== -->
+  <div id="prova" class="prova" role="dialog" aria-modal="true" aria-labelledby="prova-titolo" hidden>
+    <div class="prova-finestra">
+      <div class="prova-testa">
+        <h2 id="prova-titolo">Prova <span>live</span></h2>
+        <button type="button" class="prova-chiudi mono">Chiudi ✕</button>
+      </div>
+      <div class="prova-spazio">
+        <div class="prova-inquadratura">
+          <div class="prova-specchio">
+            <video playsinline muted></video>
+            <!-- qui JavaScript aggiunge il canvas con gli occhiali -->
+          </div>
+          <img class="prova-foto" alt="La foto scattata con gli occhiali" hidden>
+          <p class="prova-stato" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="prova-comandi">
+        <button type="button" id="scatta" class="bottone bottone-lime" disabled>Scatta foto</button>
+        <a id="scarica" class="bottone" download="ski-goggles.png" hidden>Scarica foto</a>
+        <button type="button" id="riprova" class="bottone" hidden>Nuova foto</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/ski-goggles.js"></script>
+</body>
+</html>
